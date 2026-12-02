@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vision OCR: Photo &amp; Video Text — Safari Snip, Copy &amp; Frame Scan</title>
+  <meta name="description" content="Snip any photo, slide, PDF, or paused HTML5 video frame in Safari and copy crisp text 100% offline with Apple Vision on Mac, iPhone, and iPad." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/vision-ocr-site/" />
+  <meta property="og:title" content="Vision OCR: Photo &amp; Video Text" />
+  <meta property="og:description" content="100% offline Apple Vision OCR snipping and video frame scanner for Safari on Mac, iPhone, and iPad." />
+  <meta property="og:image" content="https://geometry-dash-4all.github.io/vision-ocr-site/og-image.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="index.html">
+        <img src="icon.png" alt="Vision OCR icon" />
+        <span>Vision OCR</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="#ocr-simulator">Live Demo</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">APPLE VISION • 100% ON-DEVICE</span>
+        <h1>Snip Any Photo or Paused Video in Safari. Copy Text Instantly.</h1>
+        <p>
+          Extract selectable text from screenshots, lecture slides, embedded PDFs, and HTML5 video frames on Mac, iPhone, and iPad. Powered natively by Apple Vision <code>VNRecognizeTextRequest</code> with zero cloud uploads.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#ocr-simulator">Try Interactive OCR Snip</a>
+          <a class="btn" href="support.html">Safari Setup Guide</a>
+        </div>
+      </div>
+
+      <div class="platen-card">
+        <div style="font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#2563EB;margin-bottom:10px;">
+          ⌜ ⌝ WORKFLOW HIGHLIGHTS
+        </div>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;">
+          <li><strong>Region Snip (⌥⇧O):</strong> Drag a precision cobalt reticle box or tap any media element.</li>
+          <li><strong>Video Frame Scan (⌥⇧V):</strong> Freeze &amp; scan HTML5 players directly in Safari.</li>
+          <li><strong>Multi-Language:</strong> Auto, EN, VI, JA, ZH, KO, ES, FR, and DE.</li>
+          <li><strong>Smart Formatting:</strong> Preserve Lines, Join Paragraphs, or align TSV columns.</li>
+          <li><strong>Data Not Collected:</strong> Zero accounts, zero network requests, zero tracking.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ocr-simulator" class="demo-section">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:24px;">Interactive Canvas OCR Snip Simulator</h2>
+        <span style="font-size:13px;color:var(--ink-muted);">Drag a snip box across the canvas or click a quick-scan region</span>
+      </div>
+
+      <div class="demo-grid">
+        <div class="canvas-stage">
+          <div class="canvas-toolbar">
+            <div class="preset-pills">
+              <button class="preset-btn active" type="button" data-preset="slide">Tech Slide</button>
+              <button class="preset-btn" type="button" data-preset="receipt">Invoice Table</button>
+              <button class="preset-btn" type="button" data-preset="multi">Multilingual</button>
+            </div>
+            <button id="demoScanWholeBtn" class="preset-btn" type="button" style="background:#2563EB;color:#fff;border-color:#3B82F6;">
+              Scan Full Frame
+            </button>
+          </div>
+
+          <div class="canvas-wrap" id="demoCanvasWrap">
+            <canvas id="demoOcrCanvas" width="760" height="420"></canvas>
+            <div id="demoSelBox" class="demo-sel-box"></div>
+          </div>
+        </div>
+
+        <div class="demo-console">
+          <div class="demo-console-head">
+            <span class="demo-console-title">EXTRACTED TEXT CONSOLE</span>
+            <span id="demoMetricBadge" class="demo-metric">0L · 0C</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="preset-btn active" type="button" data-fmt="preserve">Lines</button>
+            <button class="preset-btn" type="button" data-fmt="paragraph">Join</button>
+            <button class="preset-btn" type="button" data-fmt="tsv">TSV</button>
+          </div>
+          <textarea id="demoOutputBox" readonly></textarea>
+          <div class="demo-actions">
+            <button id="demoCopyBtn" class="btn primary" type="button" style="flex:1;justify-content:center;">Copy Extracted Text</button>
+            <button id="demoClearBtn" class="btn" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <article class="platen-card feat-card">
+        <h3>Shadow DOM Crosshair Overlay</h3>
+        <p>Drag to crop any corner of a Safari page, or switch to Tap Element mode on iPhone &amp; iPad to snap images, canvases, and videos effortlessly.</p>
+      </article>
+      <article class="platen-card feat-card">
+        <h3>Memory-Safe 1600px Scaling</h3>
+        <p>Viewport coordinates are clamped and crops safely downscaled to 1600px max dimension so Safari extensions stay responsive on Retina screens.</p>
+      </article>
+      <article class="platen-card feat-card">
+        <h3>Universal SwiftUI Studio</h3>
+        <p>Import local PNG/JPEG/HEIC photos, test offline samples, search your OCR History Vault, and export .txt, .md, or .json archives.</p>
+      </article>
+    </section>
+
+    <section class="gallery" aria-label="App previews">
+      <img src="assets/preview-1.jpg" alt="Vision OCR Safari region snip preview" />
+      <img src="assets/preview-2.jpg" alt="Vision OCR video frame and multi-language scan preview" />
+      <img src="assets/preview-3.jpg" alt="Vision OCR universal macOS, iPhone, and iPad studio preview" />
+    </section>
+
+    <footer class="site">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/geometry-dash-4all/vision-ocr-site/issues/new" rel="noopener">Support Tracker</a>
+      </div>
+      <div>© 2026 Vision OCR: Photo &amp; Video Text.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('demoOcrCanvas');
+      const ctx = canvas.getContext('2d');
+      const wrap = document.getElementById('demoCanvasWrap');
+      const selBox = document.getElementById('demoSelBox');
+      const outBox = document.getElementById('demoOutputBox');
+      const metricBadge = document.getElementById('demoMetricBadge');
+
+      const PRESETS = {
+        slide: {
+          title: 'Q4 SYSTEM ARCHITECTURE · ON-DEVICE VISION',
+          regions: [
+            { y: 24, h: 48, text: 'Q4 SYSTEM ARCHITECTURE · ON-DEVICE VISION' },
+            { y: 108, h: 72, text: '1. Viewport Snip & Safe Scaling\nCrop coordinates clamp cleanly and scale to 1600px max.' },
+            { y: 204, h: 72, text: '2. Apple Neural Engine OCR\nVNRecognizeTextRequest runs 100% offline with language correction.' },
+            { y: 300, h: 72, text: '3. Safari Shortcuts\nOption+Shift+O (Snip) · Option+Shift+V (Video Frame)' }
+          ]
+        },
+        receipt: {
+          title: 'STUDIO INVOICE #INV-2026-0842',
+          regions: [
+            { y: 24, h: 48, text: 'STUDIO INVOICE #INV-2026-0842' },
+            { y: 112, h: 46, text: 'Item                   Qty    Rate     Total' },
+            { y: 168, h: 46, text: 'Optical Scanner Pack     1   49.00     49.00' },
+            { y: 224, h: 46, text: 'Universal Mac + iOS      2   15.00     30.00' },
+            { y: 296, h: 56, text: 'Subtotal: 79.00  |  Tax: 0.00  |  Total: 79.00' }
+          ]
+        },
+        multi: {
+          title: 'MULTILINGUAL OCR · EN / VI / JA / KO',
+          regions: [
+            { y: 24, h: 48, text: 'MULTILINGUAL OCR · EN / VI / JA / KO' },
+            { y: 112, h: 52, text: 'EN: Fresh Cold Brew Coffee — 4.50' },
+            { y: 176, h: 52, text: 'VI: Cà Phê Sữa Đá Sài Gòn — 35.000₫' },
+            { y: 240, h: 52, text: 'JA: 抹茶ラテ（ホット・アイス）— 580円' },
+            { y: 304, h: 52, text: 'KO: 콜드브루 오트 라떼 — 5,500원' }
+          ]
+        }
+      };
+
+      let activePreset = 'slide';
+      let activeFmt = 'preserve';
+      let lastExtractedRaw = '';
+
+      function drawPreset(key) {
+        const p = PRESETS[key] || PRESETS.slide;
+        ctx.fillStyle = '#F6F5F2';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#111318';
+        ctx.fillRect(0, 0, canvas.width, 84);
+        ctx.fillStyle = '#2563EB';
+        ctx.fillRect(0, 84, canvas.width, 4);
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(p.title, 28, 50);
+
+        ctx.fillStyle = '#111318';
+        ctx.font = '600 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+        for (const r of p.regions.slice(1)) {
+          ctx.fillStyle = '#ECEAE4';
+          ctx.fillRect(24, r.y - 10, canvas.width - 48, r.h);
+          ctx.strokeStyle = '#D6D3CB';
+          ctx.strokeRect(24, r.y - 10, canvas.width - 48, r.h);
+          ctx.fillStyle = '#111318';
+          const lines = r.text.split('\n');
+          lines.forEach((ln, idx) => {
+            ctx.fillText(ln, 38, r.y + 18 + idx * 24);
+          });
+        }
+      }
+
+      function formatText(raw, fmt) {
+        if (!raw) return '';
+        if (fmt === 'paragraph') {
+          return raw.split(/\n{2,}/).map(p => p.split('\n').map(s => s.trim()).join(' ')).join('\n\n');
+        }
+        if (fmt === 'tsv') {
+          return raw.split('\n').map(l => l.trim().replace(/\s{2,}/g, '\t')).join('\n');
+        }
+        return raw;
+      }
+
+      function renderOutput(raw) {
+        lastExtractedRaw = raw;
+        const formatted = formatText(raw, activeFmt);
+        outBox.value = formatted;
+        const lines = formatted.trim() ? formatted.trim().split('\n').length : 0;
+        const chars = formatted.trim().length;
+        metricBadge.textContent = `${lines}L · ${chars}C`;
+      }
+
+      function scanRect(y0, y1) {
+        const p = PRESETS[activePreset];
+        const hits = p.regions.filter(r => (r.y + r.h) >= y0 && r.y <= y1);
+        const target = hits.length > 0 ? hits : p.regions;
+        renderOutput(target.map(r => r.text).join('\n\n'));
+      }
+
+      document.querySelectorAll('.preset-btn[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn[data-preset]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePreset = btn.getAttribute('data-preset');
+          drawPreset(activePreset);
+          scanRect(0, canvas.height);
+        });
+      });
+
+      document.querySelectorAll('.preset-btn[data-fmt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn[data-fmt]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFmt = btn.getAttribute('data-fmt');
+          renderOutput(lastExtractedRaw);
+        });
+      });
+
+      document.getElementById('demoScanWholeBtn').addEventListener('click', () => scanRect(0, canvas.height));
+      document.getElementById('demoClearBtn').addEventListener('click', () => {
+        selBox.style.display = 'none';
+        renderOutput('');
+      });
+      document.getElementById('demoCopyBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(outBox.value); } catch {}
+        const btn = document.getElementById('demoCopyBtn');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = 'Copy Extracted Text'; }, 1000);
+      });
+
+      let dragging = false;
+      let sx = 0, sy = 0;
+
+      wrap.addEventListener('pointerdown', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        dragging = true;
+        sx = e.clientX - rect.left;
+        sy = e.clientY - rect.top;
+        selBox.style.display = 'block';
+        selBox.style.left = sx + 'px';
+        selBox.style.top = sy + 'px';
+        selBox.style.width = '0px';
+        selBox.style.height = '0px';
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = wrap.getBoundingClientRect();
+        const cx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        const cy = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        selBox.style.left = Math.min(sx, cx) + 'px';
+        selBox.style.top = Math.min(sy, cy) + 'px';
+        selBox.style.width = Math.abs(cx - sx) + 'px';
+        selBox.style.height = Math.abs(cy - sy) + 'px';
+      });
+
+      wrap.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const rect = wrap.getBoundingClientRect();
+        const cx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        const cy = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        const scaleY = canvas.height / Math.max(1, rect.height);
+        const y0 = Math.min(sy, cy) * scaleY;
+        const y1 = Math.max(sy, cy) * scaleY;
+        scanRect(y0, y1);
+      });
+
+      drawPreset('slide');
+      scanRect(0, canvas.height);
+    })();
+  </script>
+</body>
+</html>
