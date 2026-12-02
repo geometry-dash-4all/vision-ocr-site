@@ -14,6 +14,23 @@
   --obsidian-ink: #F8FAFC;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --platen: #0F1218;
+    --surface: #171C26;
+    --surface-muted: #202736;
+    --border: #2C3548;
+    --ink: #F1F5F9;
+    --ink-muted: #9AA5B8;
+    --cobalt: #3B82F6;
+    --cobalt-dark: #2563EB;
+    --cobalt-soft: rgba(59, 130, 246, 0.16);
+    --obsidian: #0B0E14;
+    --obsidian-well: #121722;
+    --obsidian-ink: #F8FAFC;
+  }
+}
+
 * { box-sizing: border-box; }
 
 html, body {
